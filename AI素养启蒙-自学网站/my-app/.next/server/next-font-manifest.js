@@ -1,0 +1,1 @@
+self.__NEXT_FONT_MANIFEST='{"pages":{},"app":{"/Users/yaweili/Desktop/Documents/AI素养启蒙-自学网站/my-app/app/layout":["static/media/edef1a271f97a8ec-s.p.woff2"]},"appUsingSizeAdjust":true,"pagesUsingSizeAdjust":false}';

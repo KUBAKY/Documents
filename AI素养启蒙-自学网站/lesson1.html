@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第1课：AI不只是聊天 - AI素养启蒙</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #ec4899;
+            --accent: #06b6d4;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Noto Sans SC', sans-serif; background: var(--bg-dark); color: var(--text-primary); line-height: 1.6; }
+        .navbar { position: fixed; top: 0; left: 0; right: 0; height: 70px; background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255, 255, 255, 0.1); z-index: 1000; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; }
+        .logo { display: flex; align-items: center; gap: 12px; font-size: 1.5rem; font-weight: 700; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer; }
+        .back-btn { color: var(--text-secondary); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .main-content { margin-top: 70px; padding: 40px; max-width: 1000px; margin-left: auto; margin-right: auto; }
+        .lesson-header { background: var(--bg-card); border-radius: 24px; padding: 40px; margin-bottom: 32px; border: 1px solid rgba(255, 255, 255, 0.1); }
+        .lesson-meta { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+        .lesson-tag { padding: 6px 16px; background: rgba(99, 102, 241, 0.2); border-radius: 20px; font-size: 0.875rem; color: var(--primary); }
+        .lesson-header h1 { font-size: 2.5rem; margin-bottom: 16px; }
+        .lesson-header p { color: var(--text-secondary); font-size: 1.125rem; }
+        .step-card { background: var(--bg-card); border-radius: 20px; padding: 32px; margin-bottom: 24px; border: 1px solid rgba(255, 255, 255, 0.1); }
+        .step-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+        .step-number { width: 50px; height: 50px; border-radius: 14px; background: var(--gradient-1); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; flex-shrink: 0; }
+        .step-header h2 { font-size: 1.5rem; }
+        .step-content { color: var(--text-secondary); line-height: 1.8; }
+        .step-content p { margin-bottom: 16px; }
+        .video-box { background: rgba(251, 114, 153, 0.1); border: 1px solid rgba(251, 114, 153, 0.3); border-radius: 16px; padding: 24px; margin: 20px 0; }
+        .video-box h4 { color: #fb7299; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .video-box a { color: #fb7299; text-decoration: none; }
+        .task-box { background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.3); border-radius: 16px; padding: 24px; margin: 20px 0; }
+        .task-box h4 { color: #22c55e; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .task-box ol { margin-left: 20px; }
+        .task-box li { margin-bottom: 8px; color: var(--text-secondary); }
+        .tip-box { background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: 16px; padding: 20px; margin: 20px 0; display: flex; gap: 16px; }
+        .tip-box i { color: var(--accent); font-size: 1.5rem; flex-shrink: 0; }
+        .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; border: none; text-decoration: none; }
+        .btn-primary { background: var(--gradient-1); color: white; }
+        .btn-primary:hover { transform: translateY(-3px); }
+        .btn-bilibili { background: #fb7299; color: white; }
+        .btn-section { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+        .complete-btn { position: fixed; bottom: 30px; right: 30px; padding: 16px 32px; background: var(--gradient-1); color: white; border: none; border-radius: 50px; font-size: 1rem; font-weight: 600; cursor: pointer; box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.5); z-index: 100; }
+        .complete-btn:hover { transform: translateY(-3px); }
+        .complete-btn.completed { background: #22c55e; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html#syllabus" class="back-btn">
+            <i class="fas fa-arrow-left"></i> 返回课程目录
+        </a>
+        <div class="logo">
+            <span>第1课：AI不只是聊天</span>
+        </div>
+        <div></div>
+    </nav>
+
+    <main class="main-content">
+        <div class="lesson-header">
+            <div class="lesson-meta">
+                <span class="lesson-tag">预计用时：90分钟</span>
+                <span class="lesson-tag">难度：入门</span>
+                <span class="lesson-tag">无需编程基础</span>
+            </div>
+            <h1>AI不只是聊天——看见更多可能</h1>
+            <p>打破"AI=聊天"的认知，体验AI写歌、画画、写代码的震撼。准备好被惊艳到了吗？</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <h2>观看：AI的100种可能</h2>
+            </div>
+            <div class="step-content">
+                <p>先看几个视频，见识一下AI的真正实力：</p>
+
+                <div class="video-box">
+                    <h4><i class="fab fa-bilibili"></i> 视频1：AI写歌</h4>
+                    <p>搜索关键词：<strong>Suno AI音乐 2026</strong></p>
+                    <p>B站搜索：<a href="https://search.bilibili.com/all?keyword=Suno+AI音乐+2026" target="_blank">点击搜索 <i class="fas fa-external-link-alt"></i></a></p>
+                    <p>选播放量高的，3-5分钟的视频</p>
+                </div>
+
+                <div class="video-box">
+                    <h4><i class="fab fa-bilibili"></i> 视频2：AI画漫画</h4>
+                    <p>搜索关键词：<strong>即梦AI 漫画生成</strong></p>
+                    <p>B站搜索：<a href="https://search.bilibili.com/all?keyword=即梦AI+漫画生成" target="_blank">点击搜索 <i class="fas fa-external-link-alt"></i></a></p>
+                </div>
+
+                <div class="video-box">
+                    <h4><i class="fab fa-bilibili"></i> 视频3：AI写代码</h4>
+                    <p>搜索关键词：<strong>Cursor做游戏 零基础</strong></p>
+                    <p>B站搜索：<a href="https://search.bilibili.com/all?keyword=Cursor+做游戏+零基础" target="_blank">点击搜索 <i class="fas fa-external-link-alt"></i></a></p>
+                </div>
+
+                <div class="tip-box">
+                    <i class="fas fa-lightbulb"></i>
+                    <div>
+                        <strong>小贴士</strong><br>
+                        如果某个视频打不开，换另一个同关键词的。B站上这类视频很多！
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <h2>体验：自己动手试一把</h2>
+            </div>
+            <div class="step-content">
+                <p>光看不够，现在轮到你动手了！</p>
+
+                <div class="task-box">
+                    <h4><i class="fas fa-tasks"></i> 任务：用AI生成一首关于学习的rap</h4>
+                    <ol>
+                        <li>打开豆包（<a href="https://www.doubao.com" target="_blank">doubao.com</a>）或 DeepSeek（<a href="https://chat.deepseek.com" target="_blank">chat.deepseek.com</a>）</li>
+                        <li>输入这句话：<br>
+                            <code style="background: rgba(255,255,255,0.1); padding: 8px 12px; border-radius: 6px; display: inline-block; margin: 8px 0;">写一首关于中学生学习生活的rap歌词，要有节奏感，带点幽默</code>
+                        </li>
+                        <li>看看AI写出什么来！</li>
+                    </ol>
+                </div>
+
+                <div class="tip-box">
+                    <i class="fas fa-star"></i>
+                    <div>
+                        <strong>惊喜功能</strong><br>
+                        在豆包里，可以让AI直接把你写的歌词唱出来！试试说"把这首rap唱出来"
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <h2>思考：你的AI超能力清单</h2>
+            </div>
+            <div class="step-content">
+                <p>现在你知道了AI不只是聊天，那么你想用AI做什么呢？</p>
+
+                <div class="task-box">
+                    <h4><i class="fas fa-tasks"></i> 任务：画出你的AI超能力清单</h4>
+                    <ol>
+                        <li>拿一张白纸（或打开备忘录）</li>
+                        <li>写下4个分类：学习、创作、生活、其他</li>
+                        <li>每个分类下写1-2个你想让AI帮你做的事</li>
+                    </ol>
+                </div>
+
+                <p>示例：</p>
+                <ul style="margin-left: 20px; color: var(--text-secondary);">
+                    <li>学习：帮我总结课文重点、出题练习</li>
+                    <li>创作：写小说、设计海报</li>
+                    <li>生活：规划周末、提醒重要事项</li>
+                    <li>其他：...</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <h2>预告：下节课更精彩</h2>
+            </div>
+            <div class="step-content">
+                <p>下节课我们要学 <strong>Vibe Coding</strong>——用AI写代码做你自己的小游戏！</p>
+                <p>不需要任何编程基础，只要会描述你想要什么，AI就帮你写出来。</p>
+
+                <div class="tip-box">
+                    <i class="fas fa-rocket"></i>
+                    <div>
+                        <strong>提前准备</strong><br>
+                        下节课前，可以在B站搜索"Trae教程"预习一下。不过不预习也没关系，我们会从零开始教！
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; padding: 40px;">
+            <h2 style="margin-bottom: 20px;">🎉 恭喜完成第1课！</h2>
+            <p style="color: var(--text-secondary);">你已经见识了AI的真正实力。接下来，我们要学会驾驭这个超能力！</p>
+        </div>
+    </main>
+
+    <button class="complete-btn" id="completeBtn" onclick="markComplete()">
+        <i class="fas fa-check"></i> 标记为已完成
+    </button>
+
+    <script>
+        // 检查是否已完成
+        const progress = JSON.parse(localStorage.getItem('aiCourseProgress') || '{}');
+        if (progress.lesson1) {
+            document.getElementById('completeBtn').classList.add('completed');
+            document.getElementById('completeBtn').innerHTML = '<i class="fas fa-check-circle"></i> 已完成';
+        }
+
+        function markComplete() {
+            const progress = JSON.parse(localStorage.getItem('aiCourseProgress') || '{}');
+            progress.lesson1 = true;
+            progress.completedLessons = (progress.completedLessons || 0) + 1;
+            localStorage.setItem('aiCourseProgress', JSON.stringify(progress));
+
+            document.getElementById('completeBtn').classList.add('completed');
+            document.getElementById('completeBtn').innerHTML = '<i class="fas fa-check-circle"></i> 已完成';
+
+            alert('恭喜完成第1课！继续加油！');
+        }
+    </script>
+</body>
+</html>

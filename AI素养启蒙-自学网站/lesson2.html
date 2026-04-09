@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第2课：Vibe Coding - AI素养启蒙</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #ec4899;
+            --accent: #06b6d4;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Noto Sans SC', sans-serif; background: var(--bg-dark); color: var(--text-primary); line-height: 1.6; }
+        .navbar { position: fixed; top: 0; left: 0; right: 0; height: 70px; background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255, 255, 255, 0.1); z-index: 1000; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; }
+        .logo { display: flex; align-items: center; gap: 12px; font-size: 1.5rem; font-weight: 700; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer; }
+        .back-btn { color: var(--text-secondary); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .main-content { margin-top: 70px; padding: 40px; max-width: 1000px; margin-left: auto; margin-right: auto; }
+        .lesson-header { background: var(--bg-card); border-radius: 24px; padding: 40px; margin-bottom: 32px; border: 1px solid rgba(255, 255, 255, 0.1); }
+        .lesson-meta { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+        .lesson-tag { padding: 6px 16px; background: rgba(236, 72, 153, 0.2); border-radius: 20px; font-size: 0.875rem; color: var(--secondary); }
+        .lesson-header h1 { font-size: 2.5rem; margin-bottom: 16px; }
+        .lesson-header p { color: var(--text-secondary); font-size: 1.125rem; }
+        .step-card { background: var(--bg-card); border-radius: 20px; padding: 32px; margin-bottom: 24px; border: 1px solid rgba(255, 255, 255, 0.1); }
+        .step-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+        .step-number { width: 50px; height: 50px; border-radius: 14px; background: var(--gradient-2); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; flex-shrink: 0; }
+        .step-header h2 { font-size: 1.5rem; }
+        .step-content { color: var(--text-secondary); line-height: 1.8; }
+        .step-content p { margin-bottom: 16px; }
+        .video-box { background: rgba(251, 114, 153, 0.1); border: 1px solid rgba(251, 114, 153, 0.3); border-radius: 16px; padding: 24px; margin: 20px 0; }
+        .video-box h4 { color: #fb7299; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .video-box a { color: #fb7299; text-decoration: none; }
+        .task-box { background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.3); border-radius: 16px; padding: 24px; margin: 20px 0; }
+        .task-box h4 { color: #22c55e; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .task-box ol { margin-left: 20px; }
+        .task-box li { margin-bottom: 12px; color: var(--text-secondary); }
+        .tip-box { background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: 16px; padding: 20px; margin: 20px 0; display: flex; gap: 16px; }
+        .tip-box i { color: var(--accent); font-size: 1.5rem; flex-shrink: 0; }
+        .code-block { background: #1a1a2e; border-radius: 12px; padding: 20px; margin: 16px 0; font-family: 'Courier New', monospace; font-size: 0.875rem; overflow-x: auto; border: 1px solid rgba(255, 255, 255, 0.1); color: #a5b3ce; }
+        .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; border: none; text-decoration: none; }
+        .btn-primary { background: var(--gradient-1); color: white; }
+        .btn-primary:hover { transform: translateY(-3px); }
+        .btn-secondary { background: var(--bg-card); color: var(--text-primary); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .project-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 24px 0; }
+        .project-card { background: rgba(255, 255, 255, 0.05); border: 2px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 24px; cursor: pointer; transition: all 0.3s; }
+        .project-card:hover { border-color: var(--secondary); background: rgba(236, 72, 153, 0.1); }
+        .project-card h4 { font-size: 1.125rem; margin-bottom: 8px; }
+        .project-card p { font-size: 0.875rem; color: var(--text-muted); }
+        .complete-btn { position: fixed; bottom: 30px; right: 30px; padding: 16px 32px; background: var(--gradient-1); color: white; border: none; border-radius: 50px; font-size: 1rem; font-weight: 600; cursor: pointer; box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.5); z-index: 100; }
+        .complete-btn:hover { transform: translateY(-3px); }
+        .complete-btn.completed { background: #22c55e; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html#syllabus" class="back-btn">
+            <i class="fas fa-arrow-left"></i> 返回课程目录
+        </a>
+        <div class="logo">
+            <span>第2课：Vibe Coding</span>
+        </div>
+        <div></div>
+    </nav>
+
+    <main class="main-content">
+        <div class="lesson-header">
+            <div class="lesson-meta">
+                <span class="lesson-tag">预计用时：90分钟</span>
+                <span class="lesson-tag">难度：入门</span>
+                <span class="lesson-tag">无需编程基础</span>
+            </div>
+            <h1>Vibe Coding初体验——让代码为你跳舞</h1>
+            <p>零编程基础也能创造！用AI辅助编程，30分钟做出你的第一个小程序。</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <h2>观看：什么是Vibe Coding？</h2>
+            </div>
+            <div class="step-content">
+                <p>传统学编程要先学语法、变量、函数...学半年才能做东西。Vibe Coding不一样——你说人话，AI写代码！</p>
+
+                <div class="video-box">
+                    <h4><i class="fab fa-bilibili"></i> 视频：Vibe Coding介绍</h4>
+                    <p>搜索关键词：<strong>Trae教程 2026</strong> 或 <strong>AI编程入门 零基础</strong></p>
+                    <p>B站搜索：<a href="https://search.bilibili.com/all?keyword=Trae+%E6%95%99%E7%A8%8B+2026" target="_blank">点击搜索 <i class="fas fa-external-link-alt"></i></a></p>
+                </div>
+
+                <div class="tip-box">
+                    <i class="fas fa-lightbulb"></i>
+                    <div>
+                        <strong>Vibe Coding核心心法</strong><br>
+                        描述需求 → AI生成代码 → 运行测试 → 不满意再改
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <h2>准备：安装编程工具</h2>
+            </div>
+            <div class="step-content">
+                <p>这节课需要用到AI编程工具。推荐以下两个，任选一个即可：</p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 24px 0;">
+                    <div style="background: rgba(255,255,255,0.05); border-radius: 16px; padding: 24px; border: 1px solid rgba(255,255,255,0.1);">
+                        <h4 style="margin-bottom: 12px;"><i class="fas fa-star"></i> 推荐：Trae（免费）</h4>
+                        <p style="color: var(--text-secondary); margin-bottom: 16px;">字节跳动出品，国内访问流畅，最适合初学者</p>
+                        <a href="https://www.trae.ai" target="_blank" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.875rem;"><i class="fas fa-download"></i> 下载安装</a>
+                    </div>
+
+                    <div style="background: rgba(255,255,255,0.05); border-radius: 16px; padding: 24px; border: 1px solid rgba(255,255,255,0.1);">
+                        <h4 style="margin-bottom: 12px;">备选：豆包网页版</h4>
+                        <p style="color: var(--text-secondary); margin-bottom: 16px;">无需安装，浏览器直接使用（功能稍弱）</p>
+                        <a href="https://www.doubao.com" target="_blank" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.875rem;"><i class="fas fa-external-link-alt"></i> 打开网页</a>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <strong>安装提示</strong><br>
+                        Trae安装很简单，下载后双击安装包，一路"下一步"即可。Mac用户可能需要到"系统偏好设置-安全性与隐私"中允许安装。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <h2>动手：选择你的第一个项目</h2>
+            </div>
+            <div class="step-content">
+                <p>准备好了吗？现在选择你想做的项目，复制对应的Prompt（提示词）发给AI：</p>
+
+                <div class="project-options">
+                    <div class="project-card" onclick="selectProject('game')">
+                        <h4>🎮 石头剪刀布</h4>
+                        <p>最简单的游戏，适合完全没有编程经验的你。有按钮、计分、输赢判断。</p>
+                        <span style="color: var(--success); font-size: 0.75rem;">⭐ 推荐新手</span>
+                    </div>
+
+                    <div class="project-card" onclick="selectProject('diary')">
+                        <h4>📝 心情日记网页</h4>
+                        <p>选择心情表情，写日记，自动配色。界面好看，有成就感。</p>
+                        <span style="color: var(--secondary); font-size: 0.75rem;">🎨 颜值控首选</span>
+                    </div>
+
+                    <div class="project-card" onclick="selectProject('tool')">
+                        <h4>🧰 实用小工具</h4>
+                        <p>计算器、倒计时、随机决定器三选一。实用又好做。</p>
+                        <span style="color: var(--accent); font-size: 0.75rem;">🛠️ 实用主义</span>
+                    </div>
+                </div>
+
+                <div id="project-prompt" style="display: none; margin-top: 24px;">
+                    <h4 style="margin-bottom: 12px;">📝 复制以下Prompt发给AI：</h4>
+                    <div class="code-block" id="prompt-content">
+                        请选择一个项目...
+                    </div>
+                    <button class="btn btn-primary" onclick="copyPrompt()" style="margin-top: 12px;">
+                        <i class="fas fa-copy"></i> 复制Prompt
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <h2>进阶：个性化你的作品</h2>
+            </div>
+            <div class="step-content">
+                <p>做出基础版本后，试着让AI帮你添加个性化功能：</p>
+
+                <div class="task-box">
+                    <h4><i class="fas fa-magic"></i> 试着对AI说：</h4>
+                    <ul style="margin-left: 20px; color: var(--text-secondary);">
+                        <li>"按钮换成渐变色"</li>
+                        <li>"加个背景音乐"</li>
+                        <li>"字体大一点"</li>
+                        <li>"保存历史记录"</li>
+                        <li>"加个动画效果"</li>
+                    </ul>
+                </div>
+
+                <div class="tip-box">
+                    <i class="fas fa-star"></i>
+                    <div>
+                        <strong>成功秘诀</strong><br>
+                        说得越具体，AI做得越好。不要怕说错，多试几次就找到感觉了！
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; padding: 40px;">
+            <h2 style="margin-bottom: 20px;">🎉 恭喜完成第2课！</h2>
+            <p style="color: var(--text-secondary);">你已经做出了人生第一个程序！下次就可以说"我会编程了"😎</p>
+        </div>
+    </main>
+
+    <button class="complete-btn" id="completeBtn" onclick="markComplete()">
+        <i class="fas fa-check"></i> 标记为已完成
+    </button>
+
+    <script>
+        const prompts = {
+            game: `帮我做一个石头剪刀布游戏：
+1. 页面有3个大按钮：石头、剪刀、布
+2. 玩家点击后，电脑随机出拳
+3. 显示双方出的什么，谁赢了
+4. 记录赢了多少局
+5. 背景用渐变色，按钮好看一些
+6. 要有中文
+
+要求：用HTML/CSS/JavaScript，可以在浏览器直接运行`,
+            diary: `帮我做一个心情日记网页：
+1. 顶部有5个表情按钮：😊 😐 😔 😠 😴
+2. 点击表情后，下面可以写文字日记
+3. 保存后显示在页面下方，按日期排列
+4. 不同心情用不同颜色背景（开心=暖色，难过=冷色）
+5. 页面要好看，有现代感
+
+要求：用HTML/CSS/JavaScript，单文件`,
+            tool: `帮我做一个计算器：
+1. 有数字按钮0-9
+2. 加减乘除按钮
+3. 等于和清除按钮
+4. 显示计算过程
+5. 界面好看，按钮要大
+
+或者改成倒计时器/随机决定器也可以`
+        };
+
+        function selectProject(type) {
+            document.getElementById('project-prompt').style.display = 'block';
+            document.getElementById('prompt-content').textContent = prompts[type];
+            document.getElementById('project-prompt').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function copyPrompt() {
+            const text = document.getElementById('prompt-content').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Prompt已复制！现在打开Trae或豆包，粘贴发送给AI吧！');
+            });
+        }
+
+        // 检查是否已完成
+        const progress = JSON.parse(localStorage.getItem('aiCourseProgress') || '{}');
+        if (progress.lesson2) {
+            document.getElementById('completeBtn').classList.add('completed');
+            document.getElementById('completeBtn').innerHTML = '<i class="fas fa-check-circle"></i> 已完成';
+        }
+
+        function markComplete() {
+            const progress = JSON.parse(localStorage.getItem('aiCourseProgress') || '{}');
+            progress.lesson2 = true;
+            progress.completedLessons = (progress.completedLessons || 0) + 1;
+            localStorage.setItem('aiCourseProgress', JSON.stringify(progress));
+
+            document.getElementById('completeBtn').classList.add('completed');
+            document.getElementById('completeBtn').innerHTML = '<i class="fas fa-check-circle"></i> 已完成';
+
+            alert('恭喜完成第2课！你已经是一个小开发者了！🎉');
+        }
+    </script>
+</body>
+</html>
