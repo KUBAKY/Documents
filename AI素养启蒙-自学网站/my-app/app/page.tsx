@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Sparkles, Rocket, Wand2, Microscope, Brain, Bot, ChevronRight } from 'lucide-react';
+import { Sparkles, Rocket, Wand2, Microscope, Brain, Bot, ChevronRight, Heart, Gift } from 'lucide-react';
 import Navbar from '@/components/layout/Navbar';
 import { allLessons as lessons } from '@/lib/data/lessons';
 
@@ -74,6 +74,17 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
+            {/* Gift Badge */}
+            <motion.div
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ delay: 0.3, type: "spring", stiffness: 200 }}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-pink-500/20 to-purple-500/20 border border-pink-500/30 text-pink-400 text-sm mb-6"
+            >
+              <Gift className="w-4 h-4" />
+              <span>🎁 送给阿拉蕾的专属礼物</span>
+            </motion.div>
+
             {/* Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-sm mb-8">
               <Sparkles className="w-4 h-4" />
@@ -82,15 +93,34 @@ export default function Home() {
 
             {/* Title */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-6 gradient-text">
-              AI素养启蒙计划
+              阿拉蕾的AI学习之旅 ✨
             </h1>
 
             {/* Subtitle */}
-            <p className="text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+            <p className="text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto mb-6 leading-relaxed">
               超越"我问你答"，学会用AI创造、研究、管理、自动化。
               <br />
               不需要老师，不需要编程基础，跟着视频和步骤，你自己就能学会！
             </p>
+
+            {/* Personalized Message */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.5 }}
+              className="max-w-xl mx-auto mb-10 p-6 rounded-2xl bg-gradient-to-r from-pink-500/10 via-purple-500/10 to-indigo-500/10 border border-pink-500/20"
+            >
+              <div className="flex items-center justify-center gap-2 mb-3">
+                <Heart className="w-5 h-5 text-pink-400 fill-pink-400" />
+                <span className="text-pink-400 font-medium">专属于你的AI学习之旅</span>
+                <Heart className="w-5 h-5 text-pink-400 fill-pink-400" />
+              </div>
+              <p className="text-slate-300 text-sm leading-relaxed">
+                亲爱的阿拉蕾，这是一份为你量身定制的学习礼物。在这里，你将遇见AI的神奇世界，
+                学会用代码创造，用AI思考，用技术表达。无论遇到什么困难，都要相信自己——
+                因为你拥有无限可能！💪✨
+              </p>
+            </motion.div>
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -103,11 +133,11 @@ export default function Home() {
                 <ChevronRight className="w-5 h-5" />
               </Link>
               <Link
-                href="/tools/"
-                className="btn-secondary text-lg px-8 py-4"
+                href="/alalei/"
+                className="btn-secondary text-lg px-8 py-4 border-pink-500/30 hover:border-pink-500/60"
               >
-                <Wand2 className="w-5 h-5" />
-                准备工具
+                <Heart className="w-5 h-5 text-pink-400" />
+                给阿拉蕾的话
               </Link>
             </div>
           </motion.div>
@@ -216,14 +246,22 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="py-8 px-4 border-t border-white/10">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-slate-500 text-sm">
-            © 2026 AI素养启蒙计划 · 面向12-13岁中学生
-          </p>
-          <div className="flex items-center gap-6 text-sm text-slate-500">
-            <Link href="/syllabus/" className="hover:text-white transition-colors">课程目录</Link>
-            <Link href="/tools/" className="hover:text-white transition-colors">工具箱</Link>
-            <Link href="/resources/" className="hover:text-white transition-colors">资源</Link>
+        <div className="max-w-6xl mx-auto flex flex-col items-center gap-4">
+          <div className="flex items-center gap-2 text-pink-400">
+            <Heart className="w-4 h-4 fill-pink-400" />
+            <span className="text-sm">送给阿拉蕾的专属礼物 · 愿你在这里发现无限可能</span>
+            <Heart className="w-4 h-4 fill-pink-400" />
+          </div>
+          <div className="flex flex-col sm:flex-row items-center justify-between w-full gap-4">
+            <p className="text-slate-500 text-sm">
+              © 2026 AI素养启蒙计划 · 面向12-13岁中学生
+            </p>
+            <div className="flex items-center gap-6 text-sm text-slate-500">
+              <Link href="/syllabus/" className="hover:text-white transition-colors">课程目录</Link>
+              <Link href="/tools/" className="hover:text-white transition-colors">工具箱</Link>
+              <Link href="/resources/" className="hover:text-white transition-colors">资源</Link>
+              <Link href="/alalei/" className="hover:text-pink-400 transition-colors text-pink-400/80">给阿拉蕾的话</Link>
+            </div>
           </div>
         </div>
       </footer>

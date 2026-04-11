@@ -55,6 +55,12 @@
       "namedRegex": "^/_not\\-found(?:/)?$"
     },
     {
+      "page": "/alalei",
+      "regex": "^/alalei(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/alalei(?:/)?$"
+    },
+    {
       "page": "/resources",
       "regex": "^/resources(?:/)?$",
       "routeKeys": {},

@@ -89,15 +89,88 @@ body {
   height: 200%;
   background:
     radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.15) 0%, transparent 50%),
-    radial-gradient(circle at 40% 40%, rgba(6, 182, 212, 0.1) 0%, transparent 40%);
-  animation: bgFloat 20s ease-in-out infinite;
+    radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(6, 182, 212, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 60% 60%, rgba(251, 146, 60, 0.1) 0%, transparent 45%);
+  animation: bgFloat 15s ease-in-out infinite;
 }
 
 @keyframes bgFloat {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  33% { transform: translate(30px, -30px) rotate(1deg); }
-  66% { transform: translate(-20px, 20px) rotate(-1deg); }
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  25% { transform: translate(20px, -20px) rotate(0.5deg) scale(1.02); }
+  50% { transform: translate(-10px, 10px) rotate(-0.5deg) scale(1); }
+  75% { transform: translate(15px, 5px) rotate(0.3deg) scale(1.01); }
+}
+
+/* Cute floating stars */
+.floating-star {
+  position: fixed;
+  font-size: 20px;
+  animation: floatStar 6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+@keyframes floatStar {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+  50% { transform: translateY(-20px) rotate(180deg); opacity: 0.3; }
+}
+
+/* Rainbow gradient text */
+.rainbow-text {
+  background: linear-gradient(90deg, #f472b6, #a78bfa, #60a5fa, #34d399, #fbbf24, #f472b6);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: rainbow 3s linear infinite;
+}
+
+@keyframes rainbow {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Sparkle animation */
+.sparkle {
+  display: inline-block;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(1.2) rotate(10deg); opacity: 0.8; }
+}
+
+/* Bounce animation */
+.bounce {
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Wiggle animation */
+.wiggle {
+  animation: wiggle 0.5s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+/* Pulse glow */
+.pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(236, 72, 153, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(236, 72, 153, 0.6); }
 }
 
 /* Gradient text */
@@ -108,37 +181,133 @@ body {
   background-clip: text;
 }
 
-/* Card hover effect */
+/* Card hover effect - cute version */
 .card-hover {
-  transition: all 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .card-hover:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  transform: translateY(-8px) scale(1.02);
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.5),
+    0 0 30px rgba(236, 72, 153, 0.15);
 }
 
-/* Button styles */
+/* Cute card style */
+.cute-card {
+  border-radius: 24px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(51, 65, 85, 0.8) 100%);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow: hidden;
+  position: relative;
+}
+
+.cute-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #f472b6, #a78bfa, #60a5fa);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cute-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(236, 72, 153, 0.3);
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(236, 72, 153, 0.2);
+}
+
+.cute-card:hover::before {
+  opacity: 1;
+}
+
+/* Floating decoration */
+.float-decoration {
+  animation: floatDecoration 4s ease-in-out infinite;
+}
+
+@keyframes floatDecoration {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-15px) rotate(5deg); }
+  50% { transform: translateY(-5px) rotate(0deg); }
+  75% { transform: translateY(-20px) rotate(-5deg); }
+}
+
+/* Rotating decoration */
+.rotate-slow {
+  animation: rotateSlow 10s linear infinite;
+}
+
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Scale pulse */
+.scale-pulse {
+  animation: scalePulse 2s ease-in-out infinite;
+}
+
+@keyframes scalePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* Button styles - cute version */
 .btn-primary {
-  @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white transition-all duration-300;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  @apply inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-semibold text-white transition-all duration-300;
+  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+  box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
 }
 
 .btn-primary:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 15px 35px -10px rgba(99, 102, 241, 0.5);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 15px 35px -10px rgba(236, 72, 153, 0.5), 0 0 30px rgba(236, 72, 153, 0.3);
 }
 
 .btn-secondary {
-  @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all duration-300;
+  @apply inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-semibold transition-all duration-300;
   background: var(--bg-card);
   border: 2px solid rgba(255, 255, 255, 0.1);
   color: var(--text-primary);
 }
 
 .btn-secondary:hover {
-  border-color: var(--primary);
-  background: rgba(99, 102, 241, 0.1);
+  border-color: rgba(236, 72, 153, 0.5);
+  background: rgba(236, 72, 153, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Cute pink button */
+.btn-pink {
+  @apply inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-semibold text-white transition-all duration-300;
+  background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%);
+  box-shadow: 0 4px 15px rgba(244, 114, 182, 0.3);
+}
+
+.btn-pink:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 15px 35px -10px rgba(244, 114, 182, 0.5), 0 0 30px rgba(244, 114, 182, 0.3);
+}
+
+/* Rainbow button */
+.btn-rainbow {
+  @apply inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-semibold text-white transition-all duration-300;
+  background: linear-gradient(90deg, #f472b6, #a78bfa, #60a5fa, #34d399, #fbbf24, #f472b6);
+  background-size: 200% auto;
+  box-shadow: 0 4px 15px rgba(167, 139, 250, 0.3);
+  animation: rainbow 3s linear infinite;
+}
+
+.btn-rainbow:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 15px 35px -10px rgba(167, 139, 250, 0.5);
 }
 
 /* Glass effect */
@@ -146,6 +315,87 @@ body {
   background: rgba(30, 41, 59, 0.8);
   backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Cute decorative elements */
+.star-decoration {
+  position: absolute;
+  font-size: 24px;
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.heart-decoration {
+  position: absolute;
+  font-size: 20px;
+  animation: floatHeart 3s ease-in-out infinite;
+}
+
+@keyframes floatHeart {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.6; }
+  50% { transform: translateY(-15px) scale(1.1); opacity: 1; }
+}
+
+/* Shimmer effect */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Pop animation */
+.pop {
+  animation: pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Confetti-like colors for special elements */
+.confetti-bg {
+  background: linear-gradient(135deg,
+    rgba(244, 114, 182, 0.2) 0%,
+    rgba(167, 139, 250, 0.2) 25%,
+    rgba(96, 165, 250, 0.2) 50%,
+    rgba(52, 211, 153, 0.2) 75%,
+    rgba(251, 191, 36, 0.2) 100%
+  );
+}
+
+/* Soft shadow for cute look */
+.soft-shadow {
+  box-shadow:
+    0 10px 40px -10px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(236, 72, 153, 0.1);
+}
+
+/* Glow effect */
+.glow-pink {
+  box-shadow: 0 0 20px rgba(236, 72, 153, 0.4);
+}
+
+.glow-purple {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+}
+
+.glow-blue {
+  box-shadow: 0 0 20px rgba(96, 165, 250, 0.4);
 }
 
 /* Code block */

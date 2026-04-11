@@ -58,6 +58,17 @@ export const lessons: Lesson[] = [
           "Music Gen(音乐细胞)：告诉它风格，它就能自己作曲",
           "OMNI(全能大脑)：像GPT-4o，天生就能听、能看、能说"
         ]
+      },
+      {
+        title: "🌟 国内外优秀大模型巡礼",
+        teacherScript: "AI的世界里有来自中国和全世界的'超级大脑'，它们各有特色，让我们认识一下它们！",
+        points: [
+          "🇨🇳 国内明星：Kimi（超长记忆）、通义千问（阿里出品）、智谱GLM（清华系）、豆包（字节跳动）、DeepSeek（深度求索）",
+          "🇨🇳 国内新秀：MiniMax（语音超强）、可灵AI（视频生成）、即梦AI（绘画创作）",
+          "🌍 国际标杆：OpenAI的ChatGPT（全球最火）、Anthropic的Claude（安全贴心）、Google的Gemini（多模态强）、xAI的Grok（幽默实时）",
+          "💡 使用建议：国内大模型无需科学上网，建议优先体验；国际大模型是行业标杆，有条件可以尝试对比",
+          "🎯 选择原则：没有最好的模型，只有最适合你需求的模型，多尝试才能找到最顺手的"
+        ]
       }
     ],
     tasks: [
@@ -70,8 +81,8 @@ export const lessons: Lesson[] = [
       {
         id: "task1-2",
         title: "体验AI生成rap",
-        description: "用豆包或DeepSeek生成一首关于学习的rap歌词",
-        steps: ["打开豆包或DeepSeek", "输入：写一首关于中学生学习生活的rap歌词，要有节奏感，带点幽默", "试试让AI把rap唱出来"]
+        description: "用豆包、DeepSeek或其他大模型生成一首关于学习的rap歌词",
+        steps: ["选择一个国内大模型：豆包、Kimi、通义千问、智谱GLM或DeepSeek", "输入：写一首关于中学生学习生活的rap歌词，要有节奏感，带点幽默", "试试让AI把rap唱出来或朗读出来"]
       },
       {
         id: "task1-3",
@@ -85,10 +96,13 @@ export const lessons: Lesson[] = [
       "观看B站视频：搜索'AI工具合集'，选择1个感兴趣的记录笔记"
     ],
     resources: {
-      bilibili: ["AI工具合集2026", "AI还可以这样玩", "中学生学AI"],
+      bilibili: ["AI工具合集2026", "AI还可以这样玩", "中学生学AI", "国产大模型对比", "ChatGPT入门教程"],
       links: [
         { name: "豆包", url: "https://www.doubao.com", description: "字节跳动AI助手" },
-        { name: "DeepSeek", url: "https://chat.deepseek.com", description: "深度求索AI" }
+        { name: "DeepSeek", url: "https://chat.deepseek.com", description: "深度求索AI" },
+        { name: "Kimi", url: "https://kimi.moonshot.cn", description: "月之暗面，超长上下文" },
+        { name: "通义千问", url: "https://tongyi.aliyun.com/qianwen", description: "阿里云大模型" },
+        { name: "智谱GLM", url: "https://chatglm.cn", description: "清华系大模型" }
       ]
     },
     tacitKnowledge: [
@@ -114,19 +128,19 @@ export const lessons: Lesson[] = [
     ],
     preparation: {
       teacher: [
-        "安装好Trae并测试",
+        "测试豆包编程功能并准备演示",
         "准备3个演示用项目模板",
         "准备'需求描述卡'"
       ],
       student: [
-        "提前下载Trae",
+        "准备豆包账号（国内首选，无需安装）或下载Trae（需科学上网）",
         "思考：我想做一个小工具/游戏/网页？"
       ]
     },
     schedule: [
       { time: "0-10min", segment: "回顾", content: "分享上周'想用AI解决的问题'", method: "轮流发言" },
       { time: "10-25min", segment: "概念讲解", content: "什么是Vibe Coding？现场演示用3句话让AI生成计数器", method: "演示" },
-      { time: "25-40min", segment: "工具熟悉", content: "Trae界面介绍；如何与AI对话编写代码", method: "手把手教学" },
+      { time: "25-40min", segment: "工具熟悉", content: "豆包/Trae界面介绍；如何与AI对话编写代码（国内学生优先使用豆包）", method: "手把手教学" },
       { time: "40-60min", segment: "项目选择", content: "学生选择项目类型，教师分组指导", method: "分组指导" },
       { time: "60-80min", segment: "创作时间", content: "学生在AI辅助下实现项目", method: "实践+辅导" },
       { time: "80-90min", segment: "成果展示", content: "自愿展示作品；讨论AI帮你做了什么", method: "展示+反思" }
@@ -147,9 +161,9 @@ export const lessons: Lesson[] = [
     tasks: [
       {
         id: "task2-1",
-        title: "安装编程工具",
-        description: "下载并安装Trae（推荐）或准备豆包网页版",
-        steps: ["访问trae.ai下载", "安装并打开", "熟悉界面"]
+        title: "准备编程工具",
+        description: "打开豆包网页版（国内首选）或下载Trae（需科学上网）",
+        steps: ["国内用户：打开doubao.com，点击编程功能", "有条件用户：访问trae.ai下载安装", "熟悉界面和基本操作"]
       },
       {
         id: "task2-2",
@@ -167,13 +181,15 @@ export const lessons: Lesson[] = [
     homework: [
       "完善自己的项目，添加至少1个新功能",
       "准备一句话介绍'我的项目是什么'",
-      "观看B站：搜索'Cursor教程'学习进阶技巧"
+      "观看B站：搜索'豆包编程教程'或'Trae教程'学习进阶技巧"
     ],
     resources: {
-      bilibili: ["Cursor教程零基础", "AI编程入门2026", "30分钟做一个小游戏"],
+      bilibili: ["Trae教程零基础", "AI编程入门2026", "30分钟做一个小游戏"],
       links: [
-        { name: "Trae", url: "https://www.trae.ai", description: "字节跳动AI编程工具（推荐）" },
-        { name: "豆包", url: "https://www.doubao.com", description: "备选方案，无需安装" }
+  { name: "豆包", url: "https://www.doubao.com", description: "**国内首选** - 无需安装，网页直接使用" },
+        { name: "通义灵码", url: "https://tongyi.aliyun.com/lingma", description: "**国内推荐** - 阿里云出品，VSCode插件" },
+        { name: "CodeGeeX", url: "https://codegeex.cn", description: "**国内推荐** - 智谱AI出品，完全免费" },
+        { name: "Trae", url: "https://www.trae.ai", description: "字节出品功能强，trae.ai需科学上网" }
       ]
     },
     tacitKnowledge: [
@@ -255,7 +271,7 @@ export const lessons: Lesson[] = [
       "尝试验证AI给出的3个信息来源"
     ],
     resources: {
-      bilibili: ["Perplexity教程", "AI深度研究技巧", "如何验证网络信息"],
+      bilibili: ["Perplexity教程", "秘塔AI搜索教程", "AI深度研究技巧", "如何验证网络信息"],
       links: [
         { name: "Perplexity", url: "https://www.perplexity.ai", description: "AI搜索引擎" },
         { name: "秘塔AI搜索", url: "https://metaso.cn", description: "国产AI搜索" }
@@ -331,7 +347,7 @@ export const lessons: Lesson[] = [
       "尝试用AI总结一篇课文"
     ],
     resources: {
-      bilibili: ["Notion入门教程", "第二大脑方法论", "飞书文档使用技巧"],
+      bilibili: ["Notion入门教程", "飞书文档使用技巧", "第二大脑方法论", "Obsidian知识库"],
       links: [
         { name: "飞书文档", url: "https://www.feishu.cn", description: "团队协作+知识管理" },
         { name: "Notion", url: "https://www.notion.so", description: "个人知识库" }
@@ -543,7 +559,7 @@ const lessonsPart2: Lesson[] = [
       "探索：还有哪些AI创作工具值得尝试？"
     ],
     resources: {
-      bilibili: ["即梦AI教程", "Suno音乐生成", "AI视频制作"],
+      bilibili: ["即梦AI教程", "Suno音乐生成", "可灵AI视频制作"],
       links: [
         { name: "即梦AI", url: "https://jimeng.jianying.com", description: "字节AI绘画工具" },
         { name: "Suno", url: "https://www.suno.ai", description: "AI音乐生成" },

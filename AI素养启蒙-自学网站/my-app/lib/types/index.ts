@@ -83,6 +83,16 @@ export interface Tool {
   url: string;
   isRecommended?: boolean;
   tutorial?: string;
+
+  // 新增字段 - 工具标注信息
+  company?: string;              // 开发公司
+  country?: string;              // 所属国家
+  pricing?: 'free' | 'freemium' | 'paid' | 'student-free';  // 价格类型
+  priceDetail?: string;          // 价格详情
+  ageLimit?: number;             // 年龄限制
+  chinaAccessible?: boolean;     // 国内是否可直接访问
+  alternative?: string[];        // 替代方案
+  lastVerified?: string;         // 最后验证日期 (YYYY-MM-DD)
 }
 
 // 资源相关类型

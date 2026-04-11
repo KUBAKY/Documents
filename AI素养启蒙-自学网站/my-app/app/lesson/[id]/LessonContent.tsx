@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Clock, CheckCircle2, Circle, Play, Lightbulb, Code, ListTodo } from 'lucide-react';
+import confetti from 'canvas-confetti';
 import Navbar from '@/components/layout/Navbar';
 import { getLessonById, allLessons as lessons } from '@/lib/data/lessons';
 import { useProgress } from '@/hooks/useProgress';
@@ -45,6 +46,31 @@ export default function LessonContent({ id }: { id: string }) {
       markLessonIncomplete(lesson.id);
     } else {
       markLessonComplete(lesson.id);
+      // 播放庆祝动画
+      confetti({
+        particleCount: 150,
+        spread: 80,
+        origin: { y: 0.6 },
+        colors: ['#6366f1', '#ec4899', '#06b6d4', '#22c55e', '#f59e0b'],
+        disableForReducedMotion: true,
+      });
+    }
+  };
+
+  const handleTaskToggle = (taskId: string) => {
+    const wasCompleted = isTaskCompleted(lesson.id, taskId);
+    toggleTaskComplete(lesson.id, taskId);
+
+    // 如果任务被标记为完成，播放动画
+    if (!wasCompleted) {
+      confetti({
+        particleCount: 60,
+        spread: 50,
+        origin: { y: 0.7 },
+        colors: ['#6366f1', '#22c55e', '#06b6d4'],
+        disableForReducedMotion: true,
+        ticks: 100,
+      });
     }
   };
 
@@ -136,8 +162,8 @@ export default function LessonContent({ id }: { id: string }) {
                   >
                     <div className="flex items-start gap-3">
                       <button
-                        onClick={() => toggleTaskComplete(lesson.id, task.id)}
-                        className="mt-0.5"
+                        onClick={() => handleTaskToggle(task.id)}
+                        className="mt-0.5 transition-transform active:scale-90"
                       >
                         {isTaskCompleted(lesson.id, task.id) ? (
                           <CheckCircle2 className="w-5 h-5 text-green-400" />

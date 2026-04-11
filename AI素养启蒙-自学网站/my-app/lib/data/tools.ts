@@ -9,7 +9,15 @@ export const tools: Tool[] = [
     category: '效率',
     url: 'https://www.doubao.com',
     isRecommended: true,
-    tutorial: '直接访问网站，无需注册即可使用基础功能'
+    tutorial: '直接访问网站，无需注册即可使用基础功能',
+    company: '字节跳动',
+    country: '中国',
+    pricing: 'freemium',
+    priceDetail: '基础功能免费，高级功能需付费',
+    ageLimit: 13,
+    chinaAccessible: true,
+    alternative: [],
+    lastVerified: '2026-04-11'
   },
   {
     id: 'deepseek',
@@ -19,7 +27,15 @@ export const tools: Tool[] = [
     category: '研究',
     url: 'https://chat.deepseek.com',
     isRecommended: true,
-    tutorial: '注册账号后即可使用，支持长文本输入'
+    tutorial: '注册账号后即可使用，支持长文本输入',
+    company: '深度求索',
+    country: '中国',
+    pricing: 'freemium',
+    priceDetail: '基础功能免费，API调用收费',
+    ageLimit: 13,
+    chinaAccessible: true,
+    alternative: [],
+    lastVerified: '2026-04-11'
   },
   {
     id: 'trae',
@@ -29,7 +45,50 @@ export const tools: Tool[] = [
     category: '编程',
     url: 'https://www.trae.ai',
     isRecommended: true,
-    tutorial: '下载安装后，用自然语言描述需求即可生成代码'
+    tutorial: '下载安装后，用自然语言描述需求即可生成代码（国内用户可能需使用国内版或替代方案）',
+    company: '字节跳动',
+    country: '中国',
+    pricing: 'free',
+    priceDetail: '完全免费（trae.ai国际版需科学上网，建议搜索Trae国内版）',
+    ageLimit: 13,
+    chinaAccessible: false,
+    alternative: ['豆包（国内网页版）', '通义灵码（国内免费）', 'CodeGeeX（国内免费）'],
+    lastVerified: '2026-04-11'
+  },
+  {
+    id: 'tongyilingma',
+    name: '通义灵码',
+    icon: 'Code2',
+    description: '阿里云推出的AI编程助手，国内访问流畅，支持VSCode/JetBrains插件',
+    category: '编程',
+    url: 'https://tongyi.aliyun.com/lingma',
+    isRecommended: true,
+    tutorial: '安装VSCode插件或JetBrains插件，登录阿里云账号即可使用',
+    company: '阿里云',
+    country: '中国',
+    pricing: 'free',
+    priceDetail: '个人免费',
+    ageLimit: 13,
+    chinaAccessible: true,
+    alternative: ['豆包', 'CodeGeeX'],
+    lastVerified: '2026-04-11'
+  },
+  {
+    id: 'codegeex',
+    name: 'CodeGeeX',
+    icon: 'Terminal',
+    description: '智谱AI推出的免费AI编程助手，国内访问流畅，支持多种IDE',
+    category: '编程',
+    url: 'https://codegeex.cn',
+    tutorial: '安装插件到VSCode或其他IDE，无需登录即可使用基础功能',
+    company: '智谱AI',
+    country: '中国',
+    pricing: 'free',
+    priceDetail: '个人免费',
+    ageLimit: 13,
+    chinaAccessible: true,
+    alternative: ['通义灵码', '豆包'],
+    lastVerified: '2026-04-11'
   },
   {
     id: 'perplexity',
@@ -38,7 +97,15 @@ export const tools: Tool[] = [
     description: 'AI搜索引擎，提供带引用来源的答案，适合深度研究',
     category: '研究',
     url: 'https://www.perplexity.ai',
-    tutorial: '直接输入问题，AI会搜索网络并给出带来源的回答'
+    tutorial: '直接输入问题，AI会搜索网络并给出带来源的回答',
+    company: 'Perplexity AI',
+    country: '美国',
+    pricing: 'freemium',
+    priceDetail: '基础搜索免费，Pro版$20/月',
+    ageLimit: 13,
+    chinaAccessible: false,
+    alternative: ['秘塔AI搜索', 'Devv'],
+    lastVerified: '2026-04-11'
   },
   {
     id: 'metaso',
@@ -47,7 +114,15 @@ export const tools: Tool[] = [
     description: '国产AI搜索引擎，支持思维导图和演示模式',
     category: '研究',
     url: 'https://metaso.cn',
-    tutorial: '输入问题，选择简洁或详细模式获取答案'
+    tutorial: '输入问题，选择简洁或详细模式获取答案',
+    company: '秘塔科技',
+    country: '中国',
+    pricing: 'free',
+    priceDetail: '完全免费',
+    ageLimit: 13,
+    chinaAccessible: true,
+    alternative: ['Perplexity'],
+    lastVerified: '2026-04-11'
   },
   {
     id: 'suno',
@@ -56,7 +131,15 @@ export const tools: Tool[] = [
     description: 'AI音乐生成工具，输入文字描述即可生成完整歌曲',
     category: '创作',
     url: 'https://www.suno.ai',
-    tutorial: '描述你想要的音乐风格和主题，AI会自动生成'
+    tutorial: '描述你想要的音乐风格和主题，AI会自动生成',
+    company: 'Suno',
+    country: '美国',
+    pricing: 'freemium',
+    priceDetail: '免费版每天10积分，Pro版$10/月',
+    ageLimit: 13,
+    chinaAccessible: false,
+    alternative: ['Udio', '天工音乐'],
+    lastVerified: '2026-04-11'
   },
   {
     id: 'jimeng',
@@ -65,7 +148,15 @@ export const tools: Tool[] = [
     description: '字节跳动AI绘画工具，支持文生图、图生图',
     category: '创作',
     url: 'https://jimeng.jianying.com',
-    tutorial: '输入画面描述，选择风格，生成图片'
+    tutorial: '输入画面描述，选择风格，生成图片',
+    company: '字节跳动',
+    country: '中国',
+    pricing: 'freemium',
+    priceDetail: '每日免费额度，积分可购买',
+    ageLimit: 13,
+    chinaAccessible: true,
+    alternative: ['可灵AI', '通义万相'],
+    lastVerified: '2026-04-11'
   },
   {
     id: 'notion',
@@ -74,7 +165,15 @@ export const tools: Tool[] = [
     description: '强大的知识管理工具，支持笔记、数据库、协作',
     category: '效率',
     url: 'https://www.notion.so',
-    tutorial: '创建页面，使用/命令快速插入各种内容块'
+    tutorial: '创建页面，使用/命令快速插入各种内容块',
+    company: 'Notion Labs',
+    country: '美国',
+    pricing: 'freemium',
+    priceDetail: '个人免费，Plus版$10/月',
+    ageLimit: 13,
+    chinaAccessible: false,
+    alternative: ['飞书文档', '语雀', 'Obsidian'],
+    lastVerified: '2026-04-11'
   },
   {
     id: 'feishu',
@@ -83,7 +182,15 @@ export const tools: Tool[] = [
     description: '团队协作和知识管理工具，支持文档、表格、思维导图',
     category: '效率',
     url: 'https://www.feishu.cn',
-    tutorial: '创建文档，使用AI助手辅助写作和总结'
+    tutorial: '创建文档，使用AI助手辅助写作和总结',
+    company: '字节跳动',
+    country: '中国',
+    pricing: 'free',
+    priceDetail: '个人和团队基础功能免费',
+    ageLimit: 13,
+    chinaAccessible: true,
+    alternative: ['Notion', '语雀'],
+    lastVerified: '2026-04-11'
   },
   {
     id: 'cursor',
@@ -92,7 +199,206 @@ export const tools: Tool[] = [
     description: 'AI驱动的代码编辑器，适合专业开发',
     category: '编程',
     url: 'https://cursor.sh',
-    tutorial: '安装后使用Cmd+K调出AI助手，描述需求生成代码'
+    tutorial: '安装后使用Cmd+K调出AI助手，描述需求生成代码',
+    company: 'Anysphere',
+    country: '美国',
+    pricing: 'freemium',
+    priceDetail: '基础功能免费，Pro版$20/月',
+    ageLimit: 13,
+    chinaAccessible: false,
+    alternative: ['Trae', 'GitHub Copilot', '通义灵码'],
+    lastVerified: '2026-04-11'
+  },
+  {
+    id: 'coze',
+    name: 'Coze',
+    icon: 'Bot',
+    description: '字节跳动AI Bot平台，零基础搭建AI应用和工作流',
+    category: '效率',
+    url: 'https://www.coze.cn',
+    tutorial: '拖拽组件创建Bot，无需编程基础',
+    company: '字节跳动',
+    country: '中国',
+    pricing: 'free',
+    priceDetail: '目前完全免费',
+    ageLimit: 13,
+    chinaAccessible: true,
+    alternative: ['Dify', '扣子'],
+    lastVerified: '2026-04-11'
+  },
+  {
+    id: 'kimi',
+    name: 'Kimi',
+    icon: 'MessageSquare',
+    description: '月之暗面开发的AI助手，支持超长上下文（200万字）',
+    category: '研究',
+    url: 'https://kimi.moonshot.cn',
+    tutorial: '上传长文档，Kimi可快速总结和分析',
+    company: '月之暗面',
+    country: '中国',
+    pricing: 'freemium',
+    priceDetail: '基础功能免费，高峰时段可能需要排队',
+    ageLimit: 13,
+    chinaAccessible: true,
+    alternative: [],
+    lastVerified: '2026-04-11'
+  },
+  {
+    id: 'kling',
+    name: '可灵AI',
+    icon: 'Video',
+    description: '快手AI视频生成工具，支持文生视频、图生视频',
+    category: '创作',
+    url: 'https://klingai.com',
+    tutorial: '描述视频内容，选择时长和风格生成',
+    company: '快手',
+    country: '中国',
+    pricing: 'freemium',
+    priceDetail: '每日免费灵感值，可购买会员',
+    ageLimit: 13,
+    chinaAccessible: true,
+    alternative: ['即梦AI', 'Runway'],
+    lastVerified: '2026-04-11'
+  },
+  // ========== 国内优秀大模型 ==========
+  {
+    id: 'kimi',
+    name: 'Kimi',
+    icon: 'Brain',
+    description: '月之暗面出品，支持超长上下文（200万字），擅长长文档分析和深度理解',
+    category: '效率',
+    url: 'https://kimi.moonshot.cn',
+    tutorial: '上传长文档或输入长文本，Kimi可快速总结、分析、回答',
+    company: '月之暗面',
+    country: '中国',
+    pricing: 'freemium',
+    priceDetail: '基础功能免费，高峰期可能需要排队',
+    ageLimit: 13,
+    chinaAccessible: true,
+    isRecommended: true,
+    alternative: [],
+    lastVerified: '2026-04-11'
+  },
+  {
+    id: 'glm',
+    name: '智谱GLM',
+    icon: 'MessageSquare',
+    description: '智谱AI出品，GLM-4大模型，推理能力强，支持工具调用',
+    category: '效率',
+    url: 'https://chatglm.cn',
+    tutorial: '直接对话，支持联网搜索、代码解释、文档分析',
+    company: '智谱AI',
+    country: '中国',
+    pricing: 'freemium',
+    priceDetail: '基础功能免费',
+    ageLimit: 13,
+    chinaAccessible: true,
+    alternative: ['Kimi'],
+    lastVerified: '2026-04-11'
+  },
+  {
+    id: 'qwen',
+    name: '通义千问',
+    icon: 'Sparkles',
+    description: '阿里云出品，Qwen系列大模型，多模态能力强，开源友好',
+    category: '效率',
+    url: 'https://tongyi.aliyun.com/qianwen',
+    tutorial: '支持文本、图片、文档理解，还可生成图片和代码',
+    company: '阿里云',
+    country: '中国',
+    pricing: 'freemium',
+    priceDetail: '基础功能免费',
+    ageLimit: 13,
+    chinaAccessible: true,
+    alternative: [],
+    lastVerified: '2026-04-11'
+  },
+  {
+    id: 'minimax',
+    name: 'MiniMax',
+    icon: 'Zap',
+    description: 'MiniMax出品，海螺AI，语音交互出色，支持实时语音对话',
+    category: '效率',
+    url: 'https://hailuoai.video',
+    tutorial: '支持文本对话和语音对话，语音效果自然流畅',
+    company: 'MiniMax',
+    country: '中国',
+    pricing: 'freemium',
+    priceDetail: '基础功能免费',
+    ageLimit: 13,
+    chinaAccessible: true,
+    alternative: [],
+    lastVerified: '2026-04-11'
+  },
+  // ========== 国际一流大模型 ==========
+  {
+    id: 'chatgpt',
+    name: 'ChatGPT',
+    icon: 'MessageCircle',
+    description: 'OpenAI出品，全球最流行的AI助手，GPT-4o支持多模态',
+    category: '效率',
+    url: 'https://chat.openai.com',
+    tutorial: '注册后直接使用，支持文字、图片、文件分析',
+    company: 'OpenAI',
+    country: '美国',
+    pricing: 'freemium',
+    priceDetail: 'GPT-3.5免费，GPT-4需Plus订阅($20/月)',
+    ageLimit: 13,
+    chinaAccessible: false,
+    isRecommended: true,
+    alternative: ['Kimi', '通义千问', '智谱GLM'],
+    lastVerified: '2026-04-11'
+  },
+  {
+    id: 'claude',
+    name: 'Claude',
+    icon: 'Shield',
+    description: 'Anthropic出品，安全性高，擅长长文本处理和代码',
+    category: '效率',
+    url: 'https://claude.ai',
+    tutorial: '需要海外手机号注册，支持超长文档分析',
+    company: 'Anthropic',
+    country: '美国',
+    pricing: 'freemium',
+    priceDetail: 'Claude 3.5 Sonnet免费，Pro版$20/月',
+    ageLimit: 13,
+    chinaAccessible: false,
+    alternative: ['Kimi', '通义千问'],
+    lastVerified: '2026-04-11'
+  },
+  {
+    id: 'gemini',
+    name: 'Gemini',
+    icon: 'Star',
+    description: 'Google出品，多模态能力强，与Google生态深度整合',
+    category: '效率',
+    url: 'https://gemini.google.com',
+    tutorial: 'Google账号登录，支持图片、文档、代码理解',
+    company: 'Google',
+    country: '美国',
+    pricing: 'freemium',
+    priceDetail: 'Gemini Pro免费，Advanced版$20/月',
+    ageLimit: 13,
+    chinaAccessible: false,
+    alternative: ['通义千问', '智谱GLM'],
+    lastVerified: '2026-04-11'
+  },
+  {
+    id: 'grok',
+    name: 'Grok',
+    icon: 'Twitter',
+    description: 'xAI出品，集成X(推特)数据，回答风格幽默直接',
+    category: '效率',
+    url: 'https://grok.x.ai',
+    tutorial: '需X Premium订阅使用，实时获取X平台信息',
+    company: 'xAI',
+    country: '美国',
+    pricing: 'paid',
+    priceDetail: '需X Premium订阅($8-16/月)',
+    ageLimit: 13,
+    chinaAccessible: false,
+    alternative: ['Kimi', '通义千问'],
+    lastVerified: '2026-04-11'
   }
 ];
 
@@ -106,4 +412,19 @@ export function getRecommendedTools(): Tool[] {
 
 export function getAllTools(): Tool[] {
   return tools;
+}
+
+// 获取国内可用的工具
+export function getChinaAccessibleTools(): Tool[] {
+  return tools.filter(tool => tool.chinaAccessible);
+}
+
+// 获取免费工具
+export function getFreeTools(): Tool[] {
+  return tools.filter(tool => tool.pricing === 'free' || tool.pricing === 'student-free');
+}
+
+// 获取适合特定年龄的工具
+export function getToolsByAge(age: number): Tool[] {
+  return tools.filter(tool => !tool.ageLimit || age >= tool.ageLimit);
 }

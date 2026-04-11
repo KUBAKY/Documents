@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { Bot, BookOpen, Wrench, FolderOpen, Menu, X } from 'lucide-react';
+import { Bot, BookOpen, Wrench, FolderOpen, Menu, X, Heart } from 'lucide-react';
 import { useState } from 'react';
 
 interface NavbarProps {
@@ -15,6 +15,7 @@ const navItems = [
   { href: '/syllabus/', label: '课程目录', icon: BookOpen },
   { href: '/tools/', label: '工具箱', icon: Wrench },
   { href: '/resources/', label: '资源', icon: FolderOpen },
+  { href: '/alalei/', label: '给阿拉蕾', icon: Heart, special: true },
 ];
 
 export default function Navbar({ progress = 0 }: NavbarProps) {
@@ -47,15 +48,23 @@ export default function Navbar({ progress = 0 }: NavbarProps) {
                 key={item.href}
                 href={item.href}
                 className={`relative flex items-center gap-2 text-sm font-medium transition-colors ${
-                  isActive ? 'text-indigo-400' : 'text-slate-300 hover:text-white'
+                  isActive
+                    ? item.special
+                      ? 'text-pink-400'
+                      : 'text-indigo-400'
+                    : item.special
+                      ? 'text-pink-400/70 hover:text-pink-400'
+                      : 'text-slate-300 hover:text-white'
                 }`}
               >
-                <item.icon className="w-4 h-4" />
+                <item.icon className={`w-4 h-4 ${item.special && isActive ? 'fill-pink-400' : ''}`} />
                 {item.label}
                 {isActive && (
                   <motion.div
                     layoutId="navbar-indicator"
-                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-indigo-400 rounded-full"
+                    className={`absolute -bottom-1 left-0 right-0 h-0.5 rounded-full ${
+                      item.special ? 'bg-pink-400' : 'bg-indigo-400'
+                    }`}
                   />
                 )}
               </Link>
@@ -103,8 +112,12 @@ export default function Navbar({ progress = 0 }: NavbarProps) {
                   onClick={() => setMobileMenuOpen(false)}
                   className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${
                     isActive
-                      ? 'bg-indigo-500/20 text-indigo-400'
-                      : 'text-slate-300 hover:bg-white/5'
+                      ? item.special
+                        ? 'bg-pink-500/20 text-pink-400'
+                        : 'bg-indigo-500/20 text-indigo-400'
+                      : item.special
+                        ? 'text-pink-400/70 hover:bg-pink-500/10'
+                        : 'text-slate-300 hover:bg-white/5'
                   }`}
                 >
                   <item.icon className="w-5 h-5" />

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Noto_Sans_SC } from 'next/font/google'
 import './globals.css'
 import { AIChatWidget } from '@/components/ai-assistant'
+import { ErrorBoundary } from '@/components/ErrorBoundary'
 
 const notoSansSC = Noto_Sans_SC({
   subsets: ['latin'],
@@ -29,9 +30,11 @@ export default function RootLayout({
   return (
     <html lang="zh-CN" className="dark">
       <body className={`${notoSansSC.variable} font-sans`}>
-        <div className="bg-animation" />
-        {children}
-        <AIChatWidget />
+        <ErrorBoundary>
+          <div className="bg-animation" />
+          {children}
+          <AIChatWidget />
+        </ErrorBoundary>
       </body>
     </html>
   )
