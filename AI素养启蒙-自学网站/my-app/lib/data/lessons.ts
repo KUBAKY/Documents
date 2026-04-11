@@ -63,9 +63,9 @@ export const lessons: Lesson[] = [
         title: "🌟 国内外优秀大模型巡礼",
         teacherScript: "AI的世界里有来自中国和全世界的'超级大脑'，它们各有特色，让我们认识一下它们！",
         points: [
-          "🇨🇳 国内明星：Kimi（超长记忆）、通义千问（阿里出品）、智谱GLM（清华系）、豆包（字节跳动）、DeepSeek（深度求索）",
+          "🇨🇳 国内明星：Kimi（视觉智能体）、通义千问（全尺寸开源）、智谱GLM（专为Agent优化）、海螺AI（语音顶尖）、豆包（字节跳动）、DeepSeek（深度求索）",
           "🇨🇳 国内新秀：MiniMax（语音超强）、可灵AI（视频生成）、即梦AI（绘画创作）",
-          "🌍 国际标杆：OpenAI的ChatGPT（全球最火）、Anthropic的Claude（安全贴心）、Google的Gemini（多模态强）、xAI的Grok（幽默实时）",
+          "🌍 国际标杆：OpenAI的ChatGPT（全模态）、Anthropic的Claude（最聪明/长文本）、Google的Gemini（原生多模态）、xAI的Grok（幽默实时）",
           "💡 使用建议：国内大模型无需科学上网，建议优先体验；国际大模型是行业标杆，有条件可以尝试对比",
           "🎯 选择原则：没有最好的模型，只有最适合你需求的模型，多尝试才能找到最顺手的"
         ]
@@ -100,9 +100,9 @@ export const lessons: Lesson[] = [
       links: [
         { name: "豆包", url: "https://www.doubao.com", description: "字节跳动AI助手" },
         { name: "DeepSeek", url: "https://chat.deepseek.com", description: "深度求索AI" },
-        { name: "Kimi", url: "https://kimi.moonshot.cn", description: "月之暗面，超长上下文" },
-        { name: "通义千问", url: "https://tongyi.aliyun.com/qianwen", description: "阿里云大模型" },
-        { name: "智谱GLM", url: "https://chatglm.cn", description: "清华系大模型" }
+        { name: "Kimi", url: "https://kimi.moonshot.cn", description: "月之暗面，视觉智能体与超长上下文" },
+        { name: "通义千问", url: "https://tongyi.aliyun.com/qianwen", description: "阿里云，全尺寸开源大模型" },
+        { name: "智谱GLM", url: "https://chatglm.cn", description: "清华系，专为Agent优化" }
       ]
     },
     tacitKnowledge: [
@@ -463,10 +463,10 @@ const lessonsPart2: Lesson[] = [
       {
         title: "AI Agent概念",
         points: [
-          "Agent能自主规划、使用工具、完成任务",
-          "与单次对话不同，Agent有记忆和目标",
+          "Agent能自主规划、使用工具、完成任务（如Claude Code、Operator）",
+          "与单次对话不同，Agent有记忆和目标（如AutoGLM、Kimi-Researcher）",
           "常见组件：LLM大脑、工具、记忆、规划",
-          "应用场景：客服、研究、数据处理"
+          "应用场景：编程辅助、自动研究、数据处理"
         ]
       }
     ],

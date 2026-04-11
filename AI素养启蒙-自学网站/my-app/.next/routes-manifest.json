@@ -61,6 +61,12 @@
       "namedRegex": "^/alalei(?:/)?$"
     },
     {
+      "page": "/guide",
+      "regex": "^/guide(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/guide(?:/)?$"
+    },
+    {
       "page": "/resources",
       "regex": "^/resources(?:/)?$",
       "routeKeys": {},

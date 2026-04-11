@@ -12,11 +12,11 @@
       "static/chunks/4bd1b696-c023c6e3521b1417.js",
       "static/chunks/255-29f3dcaae8f3cb4e.js",
       "static/chunks/main-app-ff3e62075044b095.js",
-      "static/css/e56d383d698b6749.css",
+      "static/css/dd785a51a152bb0e.css",
       "static/css/06ff3fa3a575ce53.css",
       "static/chunks/667-8753c31acf2689c8.js",
       "static/chunks/834-0b922274f2d80b24.js",
-      "static/chunks/277-60ad1078f2d04630.js",
+      "static/chunks/277-96aa59442e9ec1e7.js",
       "static/chunks/app/layout-affe30a57bd7654f.js"
     ],
     "/alalei/page": [
@@ -27,23 +27,31 @@
       "static/chunks/667-8753c31acf2689c8.js",
       "static/chunks/app/alalei/page-e60f50bc1bcfc039.js"
     ],
+    "/tools/page": [
+      "static/chunks/webpack-17b89d0ed9ce0f04.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-29f3dcaae8f3cb4e.js",
+      "static/chunks/main-app-ff3e62075044b095.js",
+      "static/chunks/667-8753c31acf2689c8.js",
+      "static/chunks/277-96aa59442e9ec1e7.js",
+      "static/chunks/app/tools/page-ae3843f9bbc19d06.js"
+    ],
     "/page": [
       "static/chunks/webpack-17b89d0ed9ce0f04.js",
       "static/chunks/4bd1b696-c023c6e3521b1417.js",
       "static/chunks/255-29f3dcaae8f3cb4e.js",
       "static/chunks/main-app-ff3e62075044b095.js",
       "static/chunks/667-8753c31acf2689c8.js",
-      "static/chunks/277-60ad1078f2d04630.js",
+      "static/chunks/277-96aa59442e9ec1e7.js",
       "static/chunks/app/page-eb96cd3bd0bf56fc.js"
     ],
-    "/syllabus/page": [
+    "/guide/page": [
       "static/chunks/webpack-17b89d0ed9ce0f04.js",
       "static/chunks/4bd1b696-c023c6e3521b1417.js",
       "static/chunks/255-29f3dcaae8f3cb4e.js",
       "static/chunks/main-app-ff3e62075044b095.js",
       "static/chunks/667-8753c31acf2689c8.js",
-      "static/chunks/277-60ad1078f2d04630.js",
-      "static/chunks/app/syllabus/page-57715b765d2640dd.js"
+      "static/chunks/app/guide/page-b42fe78b015e8c65.js"
     ],
     "/resources/page": [
       "static/chunks/webpack-17b89d0ed9ce0f04.js",
@@ -51,17 +59,17 @@
       "static/chunks/255-29f3dcaae8f3cb4e.js",
       "static/chunks/main-app-ff3e62075044b095.js",
       "static/chunks/667-8753c31acf2689c8.js",
-      "static/chunks/277-60ad1078f2d04630.js",
+      "static/chunks/277-96aa59442e9ec1e7.js",
       "static/chunks/app/resources/page-5452b2c2c2d96cd9.js"
     ],
-    "/tools/page": [
+    "/syllabus/page": [
       "static/chunks/webpack-17b89d0ed9ce0f04.js",
       "static/chunks/4bd1b696-c023c6e3521b1417.js",
       "static/chunks/255-29f3dcaae8f3cb4e.js",
       "static/chunks/main-app-ff3e62075044b095.js",
       "static/chunks/667-8753c31acf2689c8.js",
-      "static/chunks/277-60ad1078f2d04630.js",
-      "static/chunks/app/tools/page-aa5025644f853d07.js"
+      "static/chunks/277-96aa59442e9ec1e7.js",
+      "static/chunks/app/syllabus/page-57715b765d2640dd.js"
     ],
     "/lesson/[id]/page": [
       "static/chunks/webpack-17b89d0ed9ce0f04.js",
@@ -70,7 +78,7 @@
       "static/chunks/main-app-ff3e62075044b095.js",
       "static/chunks/667-8753c31acf2689c8.js",
       "static/chunks/790-d7b11c76147a813d.js",
-      "static/chunks/277-60ad1078f2d04630.js",
+      "static/chunks/277-96aa59442e9ec1e7.js",
       "static/chunks/app/lesson/[id]/page-eac196f22e07d24e.js"
     ]
   }

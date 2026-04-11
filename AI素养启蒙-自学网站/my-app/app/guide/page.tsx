@@ -12,10 +12,10 @@ const sections = [
     icon: Globe,
     color: 'from-blue-500 to-purple-600',
     companies: [
-      { name: 'OpenAI', flag: '🇺🇸', product: 'GPT-4o / ChatGPT', highlight: '全球最流行的AI助手' },
-      { name: 'Anthropic', flag: '🇺🇸', product: 'Claude', highlight: 'AI安全研究领先，超长上下文' },
-      { name: 'Google DeepMind', flag: '🇺🇸🇬🇧', product: 'Gemini', highlight: '多模态能力业界顶尖' },
-      { name: 'xAI', flag: '🇺🇸', product: 'Grok', highlight: '实时信息，幽默风格' },
+      { name: 'OpenAI', flag: '🇺🇸', product: 'GPT-4o / Codex', highlight: '全模态支持，最早将大模型产品化' },
+      { name: 'Anthropic', flag: '🇺🇸', product: 'Claude 4.6 系列', highlight: 'AI安全研究领先，200万字超长上下文' },
+      { name: 'Google DeepMind', flag: '🇺🇸🇬🇧', product: 'Gemini 2.0 / 1.5 Pro', highlight: '原生多模态交互，技术积累深厚' },
+      { name: 'xAI', flag: '🇺🇸', product: 'Grok-3', highlight: '实时X平台信息，推理能力大幅提升' },
     ]
   },
   {
@@ -24,10 +24,10 @@ const sections = [
     icon: Sparkles,
     color: 'from-red-500 to-orange-600',
     companies: [
-      { name: '月之暗面', flag: '🇨🇳', product: 'Kimi', highlight: '超长文本200万字，国内领先' },
-      { name: '智谱AI', flag: '🇨🇳', product: 'GLM / ChatGLM', highlight: '清华系，开源生态活跃' },
-      { name: '阿里巴巴', flag: '🇨🇳', product: '通义千问', highlight: '全尺寸开源，多语言能力强' },
-      { name: 'MiniMax', flag: '🇨🇳', product: '海螺AI', highlight: '语音合成技术顶尖' },
+      { name: '月之暗面', flag: '🇨🇳', product: 'Kimi K2.5', highlight: '视觉智能体，200万字无损压缩，国内领先' },
+      { name: '智谱AI', flag: '🇨🇳', product: 'GLM-5 / AutoGLM', highlight: '清华系，专为Agent工程优化，开源友好' },
+      { name: '阿里巴巴', flag: '🇨🇳', product: 'Qwen3', highlight: '全尺寸开源，混合专家架构，多语言强' },
+      { name: 'MiniMax', flag: '🇨🇳', product: '海螺AI (abab6.5)', highlight: '万亿参数MoE，语音合成技术国内顶尖' },
     ]
   },
   {
@@ -35,21 +35,26 @@ const sections = [
     title: '🤖 Agent 智能体',
     icon: Bot,
     color: 'from-green-500 to-emerald-600',
-    description: '从"会说话"到"会做事"的AI进化'
+    companies: [
+      { name: 'Claude Code', flag: '🌍', product: 'Anthropic', highlight: '可独立完成编程任务' },
+      { name: 'Operator', flag: '🌍', product: 'OpenAI', highlight: '可自主浏览网页完成任务' },
+      { name: 'AutoGLM', flag: '🇨🇳', product: '智谱AI', highlight: '自动化任务执行' },
+      { name: 'Kimi-Researcher', flag: '🇨🇳', product: '月之暗面', highlight: '自动搜索研究' },
+    ]
   },
   {
     id: 'concepts',
     title: '💡 技术概念解释',
     icon: Lightbulb,
     color: 'from-yellow-500 to-amber-600',
-    description: '用中学生听得懂的语言解释AI术语'
+    description: '理解参数、Token、幻觉、蒸馏、Agent及MoE等核心概念'
   },
   {
     id: 'trends',
     title: '📈 2026趋势与思考',
     icon: TrendingUp,
     color: 'from-pink-500 to-rose-600',
-    description: 'AI发展方向与给中学生的建议'
+    description: '多模态融合、Agent普及、长上下文演进及安全伦理思考'
   },
 ];
 

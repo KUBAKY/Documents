@@ -179,11 +179,11 @@ export default function ToolsPage() {
             <ul className="space-y-2 text-slate-400 text-sm">
               <li className="flex items-start gap-2">
                 <span className="text-green-400">✓</span>
-                <span><strong>国内大模型</strong>：Kimi、通义千问、智谱GLM等都是国内优秀产品，无需科学上网，推荐优先尝试</span>
+                <span><strong>国内大模型</strong>：Kimi、通义千问、智谱GLM、海螺AI等都是国内优秀产品，无需科学上网，推荐优先尝试</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-blue-400">✓</span>
-                <span><strong>国际大模型</strong>：ChatGPT、Claude等是行业标杆，有条件可以尝试体验差异</span>
+                <span><strong>国际大模型</strong>：ChatGPT、Claude、Gemini、Grok等是行业标杆，有条件可以尝试体验差异</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-yellow-400">✓</span>

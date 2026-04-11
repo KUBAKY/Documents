@@ -265,10 +265,10 @@ export const tools: Tool[] = [
     id: 'kimi',
     name: 'Kimi',
     icon: 'Brain',
-    description: '月之暗面出品，支持超长上下文（200万字），擅长长文档分析和深度理解',
+    description: '月之暗面出品，最新Kimi K2.5支持视觉智能体，支持超长上下文（200万字无损压缩），擅长长文档分析和深度理解',
     category: '效率',
     url: 'https://kimi.moonshot.cn',
-    tutorial: '上传长文档或输入长文本，Kimi可快速总结、分析、回答',
+    tutorial: '上传长文档或输入长文本，Kimi可快速总结、分析、回答。内置Kimi-Researcher和Kimi-Dev智能体功能。',
     company: '月之暗面',
     country: '中国',
     pricing: 'freemium',
@@ -277,16 +277,16 @@ export const tools: Tool[] = [
     chinaAccessible: true,
     isRecommended: true,
     alternative: [],
-    lastVerified: '2026-04-11'
+    lastVerified: '2026-04-12'
   },
   {
     id: 'glm',
     name: '智谱GLM',
     icon: 'MessageSquare',
-    description: '智谱AI出品，GLM-4大模型，推理能力强，支持工具调用',
+    description: '智谱AI出品，GLM-5大模型，专为Agent工程优化，具有开源SOTA级别代码能力和自动化任务执行能力',
     category: '效率',
     url: 'https://chatglm.cn',
-    tutorial: '直接对话，支持联网搜索、代码解释、文档分析',
+    tutorial: '直接对话，支持联网搜索、代码解释、文档分析，可体验AutoGLM等自动化Agent产品。',
     company: '智谱AI',
     country: '中国',
     pricing: 'freemium',
@@ -294,16 +294,16 @@ export const tools: Tool[] = [
     ageLimit: 13,
     chinaAccessible: true,
     alternative: ['Kimi'],
-    lastVerified: '2026-04-11'
+    lastVerified: '2026-04-12'
   },
   {
     id: 'qwen',
     name: '通义千问',
     icon: 'Sparkles',
-    description: '阿里云出品，Qwen系列大模型，多模态能力强，开源友好',
+    description: '阿里云出品，Qwen3混合专家架构，支持100万+token，全尺寸开源，多语言能力和工具调用能力强',
     category: '效率',
     url: 'https://tongyi.aliyun.com/qianwen',
-    tutorial: '支持文本、图片、文档理解，还可生成图片和代码',
+    tutorial: '支持文本、图片、文档理解，还可生成图片和代码，原生支持Function Calling。',
     company: '阿里云',
     country: '中国',
     pricing: 'freemium',
@@ -311,16 +311,16 @@ export const tools: Tool[] = [
     ageLimit: 13,
     chinaAccessible: true,
     alternative: [],
-    lastVerified: '2026-04-11'
+    lastVerified: '2026-04-12'
   },
   {
     id: 'minimax',
-    name: 'MiniMax',
+    name: '海螺AI (MiniMax)',
     icon: 'Zap',
-    description: 'MiniMax出品，海螺AI，语音交互出色，支持实时语音对话',
+    description: 'MiniMax出品，搭载abab6.5万亿参数MoE大模型，语音合成(TTS)和视频生成能力国内顶尖',
     category: '效率',
     url: 'https://hailuoai.video',
-    tutorial: '支持文本对话和语音对话，语音效果自然流畅',
+    tutorial: '支持文本对话、视频生成和实时语音对话，语音效果自然流畅。',
     company: 'MiniMax',
     country: '中国',
     pricing: 'freemium',
@@ -328,69 +328,69 @@ export const tools: Tool[] = [
     ageLimit: 13,
     chinaAccessible: true,
     alternative: [],
-    lastVerified: '2026-04-11'
+    lastVerified: '2026-04-12'
   },
   // ========== 国际一流大模型 ==========
   {
     id: 'chatgpt',
     name: 'ChatGPT',
     icon: 'MessageCircle',
-    description: 'OpenAI出品，全球最流行的AI助手，GPT-4o支持多模态',
+    description: 'OpenAI出品，全球最流行的AI助手，GPT-4o提供"omni"全模态原生支持语音/视觉/文本',
     category: '效率',
     url: 'https://chat.openai.com',
-    tutorial: '注册后直接使用，支持文字、图片、文件分析',
+    tutorial: '注册后直接使用，支持文字、图片、文件分析。可体验Operator智能体和Codex编程模型。',
     company: 'OpenAI',
     country: '美国',
     pricing: 'freemium',
-    priceDetail: 'GPT-3.5免费，GPT-4需Plus订阅($20/月)',
+    priceDetail: '基础版免费，Plus订阅$20/月',
     ageLimit: 13,
     chinaAccessible: false,
     isRecommended: true,
     alternative: ['Kimi', '通义千问', '智谱GLM'],
-    lastVerified: '2026-04-11'
+    lastVerified: '2026-04-12'
   },
   {
     id: 'claude',
     name: 'Claude',
     icon: 'Shield',
-    description: 'Anthropic出品，安全性高，擅长长文本处理和代码',
+    description: 'Anthropic出品，Claude 4.6系列是最聪明模型，首创Artifacts实时预览，AI安全研究领先',
     category: '效率',
     url: 'https://claude.ai',
-    tutorial: '需要海外手机号注册，支持超长文档分析',
+    tutorial: '支持200万token上下文。内置Claude Code和Computer Use智能体功能。',
     company: 'Anthropic',
     country: '美国',
     pricing: 'freemium',
-    priceDetail: 'Claude 3.5 Sonnet免费，Pro版$20/月',
+    priceDetail: '基础版免费，Pro版$20/月',
     ageLimit: 13,
     chinaAccessible: false,
     alternative: ['Kimi', '通义千问'],
-    lastVerified: '2026-04-11'
+    lastVerified: '2026-04-12'
   },
   {
     id: 'gemini',
     name: 'Gemini',
     icon: 'Star',
-    description: 'Google出品，多模态能力强，与Google生态深度整合',
+    description: 'Google出品，Gemini 2.0支持实时多模态交互，1.5 Pro支持100万token，与Google生态深度整合',
     category: '效率',
     url: 'https://gemini.google.com',
-    tutorial: 'Google账号登录，支持图片、文档、代码理解',
+    tutorial: 'Google账号登录，从底层融合文本/图像/音频/视频理解。',
     company: 'Google',
     country: '美国',
     pricing: 'freemium',
-    priceDetail: 'Gemini Pro免费，Advanced版$20/月',
+    priceDetail: '基础版免费，Advanced版$20/月',
     ageLimit: 13,
     chinaAccessible: false,
     alternative: ['通义千问', '智谱GLM'],
-    lastVerified: '2026-04-11'
+    lastVerified: '2026-04-12'
   },
   {
     id: 'grok',
     name: 'Grok',
     icon: 'Twitter',
-    description: 'xAI出品，集成X(推特)数据，回答风格幽默直接',
+    description: 'xAI出品，Grok-3推理能力大幅提升，集成X平台实时信息，回答风格"叛逆"直接',
     category: '效率',
     url: 'https://grok.x.ai',
-    tutorial: '需X Premium订阅使用，实时获取X平台信息',
+    tutorial: '需X Premium订阅使用，实时获取X平台最新信息，不回避敏感问题。',
     company: 'xAI',
     country: '美国',
     pricing: 'paid',
@@ -398,7 +398,7 @@ export const tools: Tool[] = [
     ageLimit: 13,
     chinaAccessible: false,
     alternative: ['Kimi', '通义千问'],
-    lastVerified: '2026-04-11'
+    lastVerified: '2026-04-12'
   }
 ];
 

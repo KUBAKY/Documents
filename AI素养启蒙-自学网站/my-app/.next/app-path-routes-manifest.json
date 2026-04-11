@@ -1,9 +1,10 @@
 {
   "/_not-found/page": "/_not-found",
   "/alalei/page": "/alalei",
-  "/page": "/",
-  "/syllabus/page": "/syllabus",
-  "/resources/page": "/resources",
   "/tools/page": "/tools",
+  "/page": "/",
+  "/guide/page": "/guide",
+  "/resources/page": "/resources",
+  "/syllabus/page": "/syllabus",
   "/lesson/[id]/page": "/lesson/[id]"
 }
